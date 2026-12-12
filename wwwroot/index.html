@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Álvaro Recinos — Sitio Oficial</title>
+  <meta name="description" content="Sitio oficial de Álvaro Recinos. Música cristiana, videos oficiales, Spotify, tienda oficial de merchandising, galería e invitaciones para iglesias." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" id="navBrandName">
+        <span class="brand-first">Álvaro</span> <span class="brand-last">Recinos</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#musica" data-i18n="nav_music">Música</a></li>
+        <li><a href="#tienda" data-i18n="nav_store">Tienda</a></li>
+        <li><a href="#galeria" data-i18n="nav_gallery">Galería</a></li>
+        <li><a href="#invitaciones" data-i18n="nav_booking">Invitaciones</a></li>
+        <li><a href="#mensajes" data-i18n="nav_community">Comunidad</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Cambiar idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="cart-btn" id="openCartBtn" aria-label="Abrir bolsa de compras">
+          <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span data-i18n="nav_bag">Bolsa</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a href="/admin" class="admin-link" data-i18n="nav_admin">Admin</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none">
+            <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <img id="heroImg" src="/assets/hero-artist.jpg" alt="Álvaro Recinos" />
+      <div class="hero-vignette"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-eyebrow" id="heroTagline">Adoración · Música · Ministerio</span>
+          <h1 class="hero-title" id="heroTitle"><span class="brand-first">Álvaro</span> <span class="brand-last">Recinos</span></h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Llevando un mensaje de fe, esperanza y adoración a cada iglesia y nación a través de la música.
+          </p>
+          <div class="hero-cta">
+            <a id="heroSpotifyBtn" href="https://open.spotify.com/" target="_blank" rel="noopener" class="btn btn-white">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.6 11.66 1.33a.75.75 0 0 1 .25 1.03zm1.22-2.73a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.54-1.8c4.37-1.32 9.8-.68 13.5 1.59a.94.94 0 0 1 .3 1.3zm.11-2.84C14.06 8.53 7.68 8.32 4 9.43a1.12 1.12 0 1 1-.65-2.15c4.23-1.28 11.27-1.03 15.72 1.61a1.12 1.12 0 1 1-1.14 1.94z"/></svg>
+              <span data-i18n="hero_spotify">Escuchar en Spotify</span>
+            </a>
+            <a href="#musica" class="btn btn-outline-light" data-i18n="hero_videos">Ver Videos</a>
+            <a href="#invitaciones" class="btn btn-outline-light" data-i18n="hero_booking">Invitaciones</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="social-icons" id="socialRow"></div>
+        <span class="scroll-cue" data-i18n="hero_scroll">Desliza ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. MÚSICA & VIDEOS (DARK) -->
+  <section class="band-dark" id="musica">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <span class="band-index" data-i18n="sec1_index">01 / Música y Video</span>
+          <h2 class="band-title" data-i18n="sec1_title">Lanzamientos & Sesiones</h2>
+        </div>
+        <a id="youtubeChannelBtn" href="https://www.youtube.com/" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" data-i18n="sec1_yt_btn">
+          Canal de YouTube ↗
+        </a>
+      </div>
+
+      <div class="cinema-grid">
+        <div>
+          <div class="video-frame-wrap" id="videoFrameWrap"></div>
+          <div class="video-caption-bar">
+            <div>
+              <h3 id="activeVideoTitle">Cargando...</h3>
+              <p id="activeVideoDesc"></p>
+            </div>
+            <span class="meta-tag" id="activeVideoCat">Video Oficial</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="queue-heading" data-i18n="sec1_queue">Repertorio de Videos</div>
+          <div class="video-queue" id="videoList"></div>
+
+          <div id="audioTracksBox" style="display:none;margin-top:34px;">
+            <div class="queue-heading" data-i18n="sec1_audio">Música / Audio</div>
+            <div class="track-list" id="trackList"></div>
+          </div>
+
+          <div class="spotify-strip">
+            <div class="spotify-strip-head">
+              <strong data-i18n="sec1_spotify_title">Spotify Oficial</strong>
+              <a id="spotifyCardLink" href="https://open.spotify.com/" target="_blank" rel="noopener" style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);" data-i18n="sec1_spotify_open">Abrir Perfil ↗</a>
+            </div>
+            <div id="spotifyEmbedContainer"></div>
+            <p id="spotifyFallbackText" style="font-size:0.86rem;color:var(--white-muted);" data-i18n="sec1_spotify_fallback">
+              Escucha todos los sencillos y álbumes de adoración en Spotify y plataformas digitales.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. TIENDA OFICIAL (LIGHT GALLERY) -->
+  <section class="band-light" id="tienda">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <span class="band-index" data-i18n="sec2_index">02 / Tienda Oficial</span>
+          <h2 class="band-title" data-i18n="sec2_title">Colección & Merch</h2>
+        </div>
+        <div class="filter-tabs" id="storeFilters"></div>
+      </div>
+
+      <div class="merch-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 03. GALERÍA LOOKBOOK (DARK) -->
+  <section class="band-dark" id="galeria">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <span class="band-index" data-i18n="sec3_index">03 / Archivo Visual</span>
+          <h2 class="band-title" data-i18n="sec3_title">Galería</h2>
+        </div>
+        <p class="band-sub" data-i18n="sec3_sub">Fotografías de noches de adoración, sesiones de estudio y viajes ministeriales.</p>
+      </div>
+
+      <div class="lookbook-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- 04. BOOKING / INVITACIONES (LIGHT) -->
+  <section class="band-light" id="invitaciones">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <span class="band-index" data-i18n="sec4_index">04 / Booking</span>
+          <h2 class="band-title" data-i18n="sec4_title">Invitaciones</h2>
+        </div>
+        <p class="band-sub" data-i18n="sec4_sub">Solicita fechas para noches de adoración, congresos, cultos especiales y conferencias.</p>
+      </div>
+
+      <div class="booking-split">
+        <div>
+          <p class="booking-lead" data-i18n="sec4_lead">
+            Será un honor adorar junto a tu congregación y servir en lo que Dios está haciendo en tu ciudad.
+          </p>
+          <p class="booking-copy" data-i18n="sec4_copy">
+            Completa el formulario con los detalles de tu iglesia y fecha tentativa. Nuestro equipo revisa cada invitación y responde en menos de 48 horas.
+          </p>
+          <ul class="booking-list">
+            <li><span style="color:inherit;font-size:inherit;letter-spacing:0;" data-i18n="sec4_ev1">Noches de Adoración y Conciertos</span> <span>01</span></li>
+            <li><span style="color:inherit;font-size:inherit;letter-spacing:0;" data-i18n="sec4_ev2">Servicios y Cultos Especiales</span> <span>02</span></li>
+            <li><span style="color:inherit;font-size:inherit;letter-spacing:0;" data-i18n="sec4_ev3">Congresos y Conferencias</span> <span>03</span></li>
+            <li><span style="color:inherit;font-size:inherit;letter-spacing:0;" data-i18n="sec4_ev4">Campamentos Juveniles</span> <span>04</span></li>
+          </ul>
+          <div class="booking-direct">
+            <span data-i18n="sec4_direct">Contacto directo de Booking</span>
+            <strong id="bookingEmailText">invitaciones@alvarorecinos.com</strong>
+            <span id="bookingWhatsappText" style="display:block;margin-top:4px;"></span>
+          </div>
+        </div>
+
+        <form class="editorial-form" id="bookingForm">
+          <div class="field">
+            <label for="bkChurch" data-i18n="bk_church_lbl">Iglesia / Ministerio *</label>
+            <input class="input-line" id="bkChurch" required data-i18n-ph="bk_church_ph" placeholder="Nombre de la iglesia" />
+          </div>
+          <div class="field">
+            <label for="bkContact" data-i18n="bk_contact_lbl">Pastor o Contacto *</label>
+            <input class="input-line" id="bkContact" required data-i18n-ph="bk_contact_ph" placeholder="Nombre completo" />
+          </div>
+          <div class="field">
+            <label for="bkEmail" data-i18n="bk_email_lbl">Correo Electrónico *</label>
+            <input class="input-line" id="bkEmail" type="email" required data-i18n-ph="bk_email_ph" placeholder="correo@iglesia.org" />
+          </div>
+          <div class="field">
+            <label for="bkPhone" data-i18n="bk_phone_lbl">Teléfono / WhatsApp *</label>
+            <input class="input-line" id="bkPhone" required placeholder="+502 0000-0000" />
+          </div>
+          <div class="field">
+            <label for="bkCity" data-i18n="bk_city_lbl">Ciudad y País *</label>
+            <input class="input-line" id="bkCity" required data-i18n-ph="bk_city_ph" placeholder="Ej. Guatemala, GT" />
+          </div>
+          <div class="field">
+            <label for="bkDate" data-i18n="bk_date_lbl">Fecha Tentativa</label>
+            <input class="input-line" id="bkDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="bkType" data-i18n="bk_type_lbl">Tipo de Evento</label>
+            <select class="input-line" id="bkType">
+              <option value="Noche de Adoración" data-i18n="bk_opt_worship">Noche de Adoración / Concierto</option>
+              <option value="Culto / Servicio" data-i18n="bk_opt_service">Culto / Servicio Especial</option>
+              <option value="Congreso / Conferencia" data-i18n="bk_opt_conf">Congreso / Conferencia</option>
+              <option value="Campamento Juvenil" data-i18n="bk_opt_camp">Campamento Juvenil</option>
+              <option value="Otro" data-i18n="bk_opt_other">Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bkAttendance" data-i18n="bk_att_lbl">Asistencia Estimada</label>
+            <input class="input-line" id="bkAttendance" data-i18n-ph="bk_att_ph" placeholder="Ej. 350 personas" />
+          </div>
+          <div class="field full">
+            <label for="bkDetails" data-i18n="bk_details_lbl">Detalles del Evento</label>
+            <textarea class="input-line" id="bkDetails" data-i18n-ph="bk_details_ph" placeholder="Cuéntanos la visión del evento y horarios..."></textarea>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn btn-dark" style="width:100%;" data-i18n="bk_submit">Enviar Solicitud de Invitación</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. COMUNIDAD / MENSAJES (DARK) -->
+  <section class="band-dark-alt" id="mensajes">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <span class="band-index" data-i18n="sec5_index">05 / Comunidad</span>
+          <h2 class="band-title" data-i18n="sec5_title">Mensajes & Oración</h2>
+        </div>
+        <p class="band-sub" data-i18n="sec5_sub">Comparte un testimonio, saludo o petición de oración con Álvaro Recinos.</p>
+      </div>
+
+      <div class="community-split">
+        <form class="editorial-form" id="messageForm">
+          <div class="field full">
+            <label for="msgName" data-i18n="msg_name_lbl">Tu Nombre *</label>
+            <input class="input-line" id="msgName" required data-i18n-ph="msg_name_ph" placeholder="Nombre" />
+          </div>
+          <div class="field">
+            <label for="msgCity" data-i18n="msg_city_lbl">Ciudad / País</label>
+            <input class="input-line" id="msgCity" data-i18n-ph="msg_city_ph" placeholder="Ej. Ciudad de México" />
+          </div>
+          <div class="field">
+            <label for="msgType" data-i18n="msg_type_lbl">Categoría</label>
+            <select class="input-line" id="msgType">
+              <option value="Mensaje" data-i18n="msg_opt_msg">Mensaje / Saludo</option>
+              <option value="Testimonio" data-i18n="msg_opt_test">Testimonio</option>
+              <option value="Petición de Oración" data-i18n="msg_opt_pray">Petición de Oración</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="msgText" data-i18n="msg_text_lbl">Tu Mensaje *</label>
+            <textarea class="input-line" id="msgText" required data-i18n-ph="msg_text_ph" placeholder="Escribe tu mensaje, testimonio o petición de oración..."></textarea>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn btn-white" style="width:100%;" data-i18n="msg_submit">Publicar Mensaje</button>
+          </div>
+        </form>
+
+        <div class="messages-feed" id="messagesList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#inicio" class="footer-wordmark" id="footerBrandName">
+          <span class="brand-first">Álvaro</span> <span class="brand-last">Recinos</span>
+        </a>
+        <div class="social-icons" id="footerSocialRow"></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="yearNow"></span> Álvaro Recinos. <span data-i18n="footer_rights">Todos los derechos reservados.</span> · <span data-i18n="footer_dev">Desarrollada por Freedom Labs 2026</span></span>
+        <a href="/admin" style="color:var(--accent);" data-i18n="footer_admin">Acceso Administración (/admin) →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="cart-drawer" role="dialog" aria-label="Bolsa de compras">
+      <div class="drawer-head">
+        <h3 data-i18n="cart_title">Tu Bolsa</h3>
+        <button class="icon-close" id="closeCartBtn">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-summary" id="cartSummary">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <form id="checkoutForm" style="display:grid;gap:14px;">
+          <input class="input-line" id="ordName" required data-i18n-ph="cart_name_ph" placeholder="Nombre completo *" />
+          <input class="input-line" id="ordPhone" required data-i18n-ph="cart_phone_ph" placeholder="Teléfono / WhatsApp *" />
+          <input class="input-line" id="ordEmail" type="email" data-i18n-ph="cart_email_ph" placeholder="Correo electrónico" />
+          <input class="input-line" id="ordAddress" required data-i18n-ph="cart_addr_ph" placeholder="Dirección de envío / Ciudad *" />
+          <button type="submit" class="btn btn-dark" style="width:100%;margin-top:8px;" data-i18n="cart_submit">Confirmar Pedido</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-info">
+        <div>
+          <strong id="lightboxTitle" style="font-family:var(--font-serif);font-size:1.35rem;font-weight:500;"></strong>
+          <div id="lightboxCaption" style="font-size:0.84rem;color:var(--white-muted);"></div>
+        </div>
+        <button class="icon-close" id="closeLightboxBtn" style="color:var(--white);">×</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

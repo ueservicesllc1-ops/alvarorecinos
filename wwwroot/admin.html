@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin | Álvaro Recinos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="brand" style="justify-content:center;margin-bottom:14px;font-size:1.6rem;">
+        <span class="brand-first">Álvaro</span> <span class="brand-last">Recinos</span>
+      </div>
+      <h1>Panel Admin</h1>
+      <p>Firestore (datos) + Backblaze B2 Proxy S3 (fotos, audio y video).</p>
+      <div class="form-group" style="text-align:left;margin-bottom:16px;">
+        <label for="adminPassInput">Contraseña de Administrador</label>
+        <input class="form-control" id="adminPassInput" type="password" required placeholder="Ingresa la contraseña" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar al Panel</button>
+      <p style="margin-top:16px;margin-bottom:0;font-size:0.8rem;">
+        Contraseña inicial: <code style="color:var(--gold-light);">alvaro2026</code> · <a href="/" style="color:var(--gold-light);">← Volver al sitio</a>
+      </p>
+    </form>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="admin-shell" id="adminShell" style="display:none;">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand" style="flex-direction:column;align-items:flex-start;gap:4px;">
+        <div class="brand" style="font-size:1.15rem;">
+          <span class="brand-first">Álvaro</span> <span class="brand-last">Recinos</span>
+        </div>
+        <span>Panel /admin · Firestore + B2</span>
+      </div>
+
+      <div id="storageBadge" style="font-size:0.74rem;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--border);margin-bottom:8px;color:var(--text-muted);">
+        Verificando almacenamiento...
+      </div>
+
+      <button class="tab-btn active" data-tab="products">
+        <span>Tienda / Productos</span>
+        <span class="tab-count" id="cntProducts">0</span>
+      </button>
+      <button class="tab-btn" data-tab="videos">
+        <span>Videos (YouTube / B2)</span>
+        <span class="tab-count" id="cntVideos">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tracks">
+        <span>Música / Audio (B2)</span>
+        <span class="tab-count" id="cntTracks">0</span>
+      </button>
+      <button class="tab-btn" data-tab="gallery">
+        <span>Galería de Fotos</span>
+        <span class="tab-count" id="cntGallery">0</span>
+      </button>
+      <button class="tab-btn" data-tab="bookings">
+        <span>Invitaciones (Booking)</span>
+        <span class="tab-count" id="cntBookings">0</span>
+      </button>
+      <button class="tab-btn" data-tab="orders">
+        <span>Pedidos de Tienda</span>
+        <span class="tab-count" id="cntOrders">0</span>
+      </button>
+      <button class="tab-btn" data-tab="messages">
+        <span>Mensajes y Oración</span>
+        <span class="tab-count" id="cntMessages">0</span>
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <span>Hero y Redes</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <button id="seedBtn" class="btn btn-outline btn-sm" style="width:100%;">Cargar Demo en Firestore</button>
+        <a href="/" class="btn btn-outline btn-sm" style="width:100%;">Ver Sitio Público ↗</a>
+        <button id="logoutBtn" class="btn btn-danger btn-sm" style="width:100%;">Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- PRODUCTS TAB -->
+      <section class="panel-section active" id="tab-products">
+        <div class="panel-header">
+          <div>
+            <h2>Tienda de Merchandising</h2>
+            <p>Datos guardados en Firestore · Fotos subidas a Backblaze B2 (Proxy S3).</p>
+          </div>
+        </div>
+
+        <form class="admin-card" id="productForm">
+          <h3>+ Agregar Nuevo Producto</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre del Producto *</label>
+              <input class="form-control" id="pName" required placeholder="Ej. Hoodie Oversize Adoración" />
+            </div>
+            <div class="form-group">
+              <label>Precio (USD) *</label>
+              <input class="form-control" id="pPrice" type="number" step="0.01" min="0" required placeholder="35.00" />
+            </div>
+            <div class="form-group">
+              <label>Categoría</label>
+              <input class="form-control" id="pCategory" value="Camisetas" placeholder="Hoodies, Camisetas, Gorras..." />
+            </div>
+            <div class="form-group">
+              <label>Tallas (separadas por coma)</label>
+              <input class="form-control" id="pSizes" value="S, M, L, XL" placeholder="S, M, L, XL o Única" />
+            </div>
+            <div class="form-group">
+              <label>Etiqueta (opcional)</label>
+              <input class="form-control" id="pBadge" placeholder="Nuevo, Edición Limitada..." />
+            </div>
+            <div class="form-group">
+              <label>Subir Foto del Producto (B2 S3)</label>
+              <div class="upload-row">
+                <input class="form-control" id="pFile" type="file" accept="image/*" style="flex:1;" />
+                <img id="pPreview" class="upload-preview" src="/assets/merch-hoodie.jpg" alt="Vista previa" />
+              </div>
+              <input type="hidden" id="pImageUrl" />
+            </div>
+            <div class="form-group full">
+              <label>Descripción</label>
+              <textarea class="form-control" id="pDesc" placeholder="Detalles de la prenda, material, diseño..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Publicar Producto en la Tienda</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="admin-card">
+          <h3>Productos en Firestore</h3>
+          <div class="admin-list" id="adminProductsList"></div>
+        </div>
+      </section>
+
+      <!-- VIDEOS TAB -->
+      <section class="panel-section" id="tab-videos">
+        <div class="panel-header">
+          <div>
+            <h2>Videos (YouTube o Backblaze B2)</h2>
+            <p>Pega un enlace de YouTube o sube un video MP4/WEBM directamente a Backblaze B2.</p>
+          </div>
+        </div>
+
+        <form class="admin-card" id="videoForm">
+          <h3>+ Agregar Video</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Fuente del Video</label>
+              <select class="form-control" id="vSource">
+                <option value="youtube">Enlace de YouTube</option>
+                <option value="b2">Subir Video a Backblaze B2 (MP4/WEBM)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Categoría</label>
+              <select class="form-control" id="vCategory">
+                <option value="Video Oficial">Video Oficial</option>
+                <option value="En Vivo">En Vivo</option>
+                <option value="Acústico">Acústico</option>
+                <option value="Devocional / Mensaje">Devocional / Mensaje</option>
+              </select>
+            </div>
+            <div class="form-group full" id="vYoutubeGroup">
+              <label>Enlace de YouTube *</label>
+              <input class="form-control" id="vUrl" placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/..." />
+            </div>
+            <div class="form-group full" id="vFileGroup" style="display:none;">
+              <label>Archivo de Video (MP4 / WEBM / MOV — máx. 250 MB)</label>
+              <input class="form-control" id="vFile" type="file" accept="video/*" />
+              <input type="hidden" id="vB2Url" />
+              <small id="vUploadStatus" style="color:var(--gold-light);"></small>
+            </div>
+            <div class="form-group full">
+              <label>Título del Video *</label>
+              <input class="form-control" id="vTitle" required placeholder="Ej. Mi Corazón Te Adora (Video Oficial)" />
+            </div>
+            <div class="form-group full">
+              <label>Descripción</label>
+              <textarea class="form-control" id="vDesc" placeholder="Breve descripción del video o canción..."></textarea>
+            </div>
+            <div class="form-group full">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                <input type="checkbox" id="vFeatured" checked />
+                <span>Mostrar como video principal destacado</span>
+              </label>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Guardar Video</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="admin-card">
+          <h3>Videos Cargados</h3>
+          <div class="admin-list" id="adminVideosList"></div>
+        </div>
+      </section>
+
+      <!-- TRACKS / MUSIC TAB -->
+      <section class="panel-section" id="tab-tracks">
+        <div class="panel-header">
+          <div>
+            <h2>Música / Pistas de Audio (Backblaze B2)</h2>
+            <p>Sube canciones en MP3, WAV o M4A a Backblaze B2 para reproducirlas directo en la web.</p>
+          </div>
+        </div>
+
+        <form class="admin-card" id="trackForm">
+          <h3>+ Subir Canción / Pista</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Título de la Canción *</label>
+              <input class="form-control" id="tTitle" required placeholder="Ej. Tu Gracia Me Basta" />
+            </div>
+            <div class="form-group">
+              <label>Álbum / Sencillo</label>
+              <input class="form-control" id="tAlbum" placeholder="Ej. Sencillo 2026" />
+            </div>
+            <div class="form-group full">
+              <label>Archivo de Audio (MP3, WAV, M4A, OGG) *</label>
+              <input class="form-control" id="tFile" type="file" accept="audio/*" />
+              <input type="hidden" id="tAudioUrl" />
+              <small id="tUploadStatus" style="color:var(--gold-light);"></small>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Publicar Canción</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="admin-card">
+          <h3>Canciones Publicadas</h3>
+          <div class="admin-list" id="adminTracksList"></div>
+        </div>
+      </section>
+
+      <!-- GALLERY TAB -->
+      <section class="panel-section" id="tab-gallery">
+        <div class="panel-header">
+          <div>
+            <h2>Galería de Fotos</h2>
+            <p>Sube fotografías a Backblaze B2 (Proxy S3).</p>
+          </div>
+        </div>
+
+        <form class="admin-card" id="galleryForm">
+          <h3>+ Subir Nueva Fotografía</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Título *</label>
+              <input class="form-control" id="gTitle" required placeholder="Ej. Noche de Adoración 2026" />
+            </div>
+            <div class="form-group">
+              <label>Categoría</label>
+              <select class="form-control" id="gCategory">
+                <option value="En Vivo">En Vivo</option>
+                <option value="Estudio">Estudio</option>
+                <option value="Ministerio">Ministerio</option>
+                <option value="Detrás de Cámaras">Detrás de Cámaras</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Seleccionar Foto *</label>
+              <div class="upload-row">
+                <input class="form-control" id="gFile" type="file" accept="image/*" style="flex:1;" />
+                <img id="gPreview" class="upload-preview" src="/assets/gallery-live.jpg" alt="Vista previa" />
+              </div>
+              <input type="hidden" id="gImageUrl" />
+            </div>
+            <div class="form-group full">
+              <label>Pie de foto (opcional)</label>
+              <input class="form-control" id="gCaption" placeholder="Lugar, fecha o mensaje breve..." />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Agregar a la Galería</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="admin-card">
+          <h3>Fotos en Galería</h3>
+          <div class="admin-list" id="adminGalleryList"></div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS TAB -->
+      <section class="panel-section" id="tab-bookings">
+        <div class="panel-header">
+          <div>
+            <h2>Invitaciones de Iglesias (Booking)</h2>
+            <p>Solicitudes recibidas en Firestore para invitar a Álvaro Recinos.</p>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-list" id="adminBookingsList"></div>
+        </div>
+      </section>
+
+      <!-- ORDERS TAB -->
+      <section class="panel-section" id="tab-orders">
+        <div class="panel-header">
+          <div>
+            <h2>Pedidos de la Tienda</h2>
+            <p>Compras de merchandising registradas en Firestore.</p>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-list" id="adminOrdersList"></div>
+        </div>
+      </section>
+
+      <!-- MESSAGES TAB -->
+      <section class="panel-section" id="tab-messages">
+        <div class="panel-header">
+          <div>
+            <h2>Mensajes, Testimonios y Oración</h2>
+            <p>Mensajes publicados por la comunidad.</p>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-list" id="adminMessagesList"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section class="panel-section" id="tab-settings">
+        <div class="panel-header">
+          <div>
+            <h2>Banner Hero y Redes Sociales</h2>
+            <p>Cambia la foto principal del artista (subida a B2 S3), textos, Spotify y redes sociales.</p>
+          </div>
+        </div>
+
+        <form class="admin-card" id="settingsForm">
+          <h3>Foto del Banner Hero</h3>
+          <img id="heroPreviewImg" class="hero-preview-wide" src="/assets/hero-artist.jpg" alt="Hero preview" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Cambiar Foto del Artista (Banner Hero)</label>
+              <input class="form-control" id="sHeroFile" type="file" accept="image/*" />
+              <input type="hidden" id="sHeroImageUrl" />
+            </div>
+            <div class="form-group">
+              <label>Nombre del Artista</label>
+              <input class="form-control" id="sArtistName" />
+            </div>
+            <div class="form-group">
+              <label>Etiqueta Superior (Tagline)</label>
+              <input class="form-control" id="sHeroTagline" />
+            </div>
+            <div class="form-group full">
+              <label>Título del Hero</label>
+              <input class="form-control" id="sHeroTitle" />
+            </div>
+            <div class="form-group full">
+              <label>Subtítulo del Hero</label>
+              <textarea class="form-control" id="sHeroSubtitle"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Enlace de Spotify (Perfil / Artista)</label>
+              <input class="form-control" id="sSpotifyUrl" placeholder="https://open.spotify.com/artist/..." />
+            </div>
+            <div class="form-group">
+              <label>Enlace para Reproductor Spotify (opcional)</label>
+              <input class="form-control" id="sSpotifyEmbedUrl" placeholder="https://open.spotify.com/artist/... o track/..." />
+            </div>
+            <div class="form-group">
+              <label>Canal de YouTube</label>
+              <input class="form-control" id="sYoutubeUrl" />
+            </div>
+            <div class="form-group">
+              <label>Instagram</label>
+              <input class="form-control" id="sInstagramUrl" />
+            </div>
+            <div class="form-group">
+              <label>Facebook</label>
+              <input class="form-control" id="sFacebookUrl" />
+            </div>
+            <div class="form-group">
+              <label>TikTok</label>
+              <input class="form-control" id="sTikTokUrl" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp (con código de país)</label>
+              <input class="form-control" id="sWhatsapp" placeholder="50200000000" />
+            </div>
+            <div class="form-group">
+              <label>Correo de Invitaciones (Booking)</label>
+              <input class="form-control" id="sBookingEmail" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Guardar en Firestore</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

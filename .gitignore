@@ -1,0 +1,7 @@
+bin/
+obj/
+data/
+wwwroot/uploads/
+appsettings.json
+appsettings.Development.json
+.env
