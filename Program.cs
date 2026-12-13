@@ -105,4 +105,9 @@ app.MapDelete("/api/media/{*key}", async (string key, HttpRequest req, B2S3Proxy
     return ok ? Results.Ok(new { ok = true }) : Results.NotFound();
 });
 
-app.Run("http://localhost:5000");
+var port = Environment.GetEnvironmentVariable("PORT");
+var listenUrl = string.IsNullOrWhiteSpace(port)
+    ? "http://localhost:5000"
+    : $"http://0.0.0.0:{port}";
+
+app.Run(listenUrl);
