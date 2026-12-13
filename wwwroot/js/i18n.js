@@ -1,5 +1,6 @@
 export const TRANSLATIONS = {
   es: {
+    nav_bio: "¿Quién soy?",
     nav_music: "Música",
     nav_store: "Tienda",
     nav_gallery: "Galería",
@@ -15,7 +16,20 @@ export const TRANSLATIONS = {
     hero_booking: "Invitaciones",
     hero_scroll: "Desliza ↓",
 
-    sec1_index: "01 / Música y Video",
+    bio_index: "01 / Biografía",
+    bio_title: "¿Quién soy?",
+    bio_sub: "Una vida rendida a Cristo, sirviendo a través de la música y la adoración.",
+    bio_quote: "“Mi mayor deseo es que cada canción acerque corazones a Jesús y recuerde que en Su amor somos libres.”",
+    bio_p1: "Soy Álvaro Recinos, músico y cantante cristiano nacido en Guatemala. Actualmente vivo en New Jersey junto a mi amada esposa e hija, quienes son mi mayor bendición y el corazón de mi hogar.",
+    bio_p2: "Desde hace varios años sirvo a Cristo con el talento musical que Él me ha confiado, liderando tiempos de adoración, componiendo canciones nacidas de la gratitud y llevando un mensaje de fe, restauración y esperanza a iglesias, familias y nuevas generaciones.",
+    bio_fact1_lbl: "Origen",
+    bio_fact1_val: "Guatemala",
+    bio_fact2_lbl: "Residencia",
+    bio_fact2_val: "New Jersey, EE. UU.",
+    bio_fact3_lbl: "Familia",
+    bio_fact3_val: "Esposa e hija",
+
+    sec1_index: "02 / Música y Video",
     sec1_title: "Lanzamientos & Sesiones",
     sec1_yt_btn: "Canal de YouTube ↗",
     sec1_queue: "Repertorio de Videos",
@@ -25,19 +39,19 @@ export const TRANSLATIONS = {
     sec1_spotify_fallback: "Escucha todos los sencillos y álbumes de adoración en Spotify y plataformas digitales.",
     sec1_no_videos: "No hay videos todavía.",
 
-    sec2_index: "02 / Tienda Oficial",
+    sec2_index: "03 / Tienda Oficial",
     sec2_title: "Colección & Merch",
     sec2_all: "Todos",
     sec2_add: "Agregar",
     sec2_soldout: "Agotado",
     sec2_empty: "No hay piezas en esta categoría.",
 
-    sec3_index: "03 / Archivo Visual",
+    sec3_index: "04 / Archivo Visual",
     sec3_title: "Galería",
     sec3_sub: "Fotografías de noches de adoración, sesiones de estudio y viajes ministeriales.",
     sec3_empty: "Pronto publicaremos nuevas fotografías.",
 
-    sec4_index: "04 / Booking",
+    sec4_index: "05 / Booking",
     sec4_title: "Invitaciones",
     sec4_sub: "Solicita fechas para noches de adoración, congresos, cultos especiales y conferencias.",
     sec4_lead: "Será un honor adorar junto a tu congregación y servir en lo que Dios está haciendo en tu ciudad.",
@@ -70,7 +84,7 @@ export const TRANSLATIONS = {
     bk_details_ph: "Cuéntanos la visión del evento y horarios...",
     bk_submit: "Enviar Solicitud de Invitación",
 
-    sec5_index: "05 / Comunidad",
+    sec5_index: "06 / Comunidad",
     sec5_title: "Mensajes & Oración",
     sec5_sub: "Comparte un testimonio, saludo o petición de oración con Álvaro Recinos.",
     msg_name_lbl: "Tu Nombre *",
@@ -108,6 +122,7 @@ export const TRANSLATIONS = {
     toast_order_err: "Error al procesar el pedido en Firestore."
   },
   en: {
+    nav_bio: "About Me",
     nav_music: "Music",
     nav_store: "Store",
     nav_gallery: "Gallery",
@@ -123,7 +138,20 @@ export const TRANSLATIONS = {
     hero_booking: "Booking",
     hero_scroll: "Scroll ↓",
 
-    sec1_index: "01 / Music & Video",
+    bio_index: "01 / Biography",
+    bio_title: "Who Am I?",
+    bio_sub: "A life surrendered to Christ, serving through music and worship.",
+    bio_quote: "“My deepest desire is that every song draws hearts closer to Jesus and reminds us that in His love we are free.”",
+    bio_p1: "I am Álvaro Recinos, a Christian musician and singer born in Guatemala. I currently live in New Jersey with my beloved wife and daughter, who are my greatest blessing and the heart of our home.",
+    bio_p2: "For many years I have been serving Christ with the musical gift He has entrusted to me—leading worship, writing songs born out of gratitude, and carrying a message of faith, restoration, and hope to churches, families, and new generations.",
+    bio_fact1_lbl: "Born In",
+    bio_fact1_val: "Guatemala",
+    bio_fact2_lbl: "Based In",
+    bio_fact2_val: "New Jersey, USA",
+    bio_fact3_lbl: "Family",
+    bio_fact3_val: "Wife & Daughter",
+
+    sec1_index: "02 / Music & Video",
     sec1_title: "Releases & Sessions",
     sec1_yt_btn: "YouTube Channel ↗",
     sec1_queue: "Video Queue",
@@ -133,19 +161,19 @@ export const TRANSLATIONS = {
     sec1_spotify_fallback: "Stream all worship singles and albums on Spotify and digital platforms.",
     sec1_no_videos: "No videos yet.",
 
-    sec2_index: "02 / Official Store",
+    sec2_index: "03 / Official Store",
     sec2_title: "Collection & Merch",
     sec2_all: "All",
     sec2_add: "Add",
     sec2_soldout: "Sold Out",
     sec2_empty: "No items in this category.",
 
-    sec3_index: "03 / Visual Archive",
+    sec3_index: "04 / Visual Archive",
     sec3_title: "Gallery",
     sec3_sub: "Photography from worship nights, studio sessions, and ministry travels.",
     sec3_empty: "New photography coming soon.",
 
-    sec4_index: "04 / Booking",
+    sec4_index: "05 / Booking",
     sec4_title: "Booking",
     sec4_sub: "Request dates for worship nights, conferences, special services, and youth camps.",
     sec4_lead: "It will be an honor to worship alongside your church and serve what God is doing in your city.",
@@ -178,7 +206,7 @@ export const TRANSLATIONS = {
     bk_details_ph: "Tell us about the vision, schedule, and details...",
     bk_submit: "Send Booking Request",
 
-    sec5_index: "05 / Community",
+    sec5_index: "06 / Community",
     sec5_title: "Messages & Prayer",
     sec5_sub: "Share a testimony, note, or prayer request with Álvaro Recinos.",
     msg_name_lbl: "Your Name *",
