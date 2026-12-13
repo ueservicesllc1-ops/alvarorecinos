@@ -73,7 +73,7 @@ export const DEFAULT_PRODUCTS = [
     category: "Hoodies",
     sizes: ["S", "M", "L", "XL"],
     description: "Sudadera negra heavyweight de algodón premium con emblema Álvaro Recinos y rama dorada en la manga.",
-    imageUrl: "/assets/merch-hoodie.jpg",
+    imageUrl: "/assets/alvaro-merch-hoodie.jpg",
     inStock: true,
     badge: "Más Vendido",
     createdAtMs: Date.now() - 86400000 * 5
@@ -85,7 +85,7 @@ export const DEFAULT_PRODUCTS = [
     category: "Camisetas",
     sizes: ["S", "M", "L", "XL"],
     description: "Camiseta blanca de algodón peinado de corte moderno con estampado oficial Álvaro Recinos.",
-    imageUrl: "/assets/merch-tee.jpg",
+    imageUrl: "/assets/alvaro-merch-tee.jpg",
     inStock: true,
     badge: "Nuevo",
     createdAtMs: Date.now() - 86400000 * 4
@@ -97,7 +97,7 @@ export const DEFAULT_PRODUCTS = [
     category: "Gorras",
     sizes: ["Única"],
     description: "Gorra estructurada negra con bordado 3D plateado y dorado, detalle dorado en visera y rama lateral.",
-    imageUrl: "/assets/merch-cap.jpg",
+    imageUrl: "/assets/alvaro-merch-cap.jpg",
     inStock: true,
     badge: "Edición Limitada",
     createdAtMs: Date.now() - 86400000 * 3
@@ -109,7 +109,7 @@ export const DEFAULT_PRODUCTS = [
     category: "Accesorios",
     sizes: ["Única"],
     description: "Taza negra brillante de cerámica premium con acabado metálico plata y dorado.",
-    imageUrl: "/assets/merch-mug.jpg",
+    imageUrl: "/assets/alvaro-merch-mug.jpg",
     inStock: true,
     badge: "",
     createdAtMs: Date.now() - 86400000 * 2
@@ -121,7 +121,7 @@ export const DEFAULT_PRODUCTS = [
     category: "Accesorios",
     sizes: ["Única"],
     description: "Cuaderno pasta dura textura cuero negro con cierre elástico, grabado en relieve y bolígrafo metálico.",
-    imageUrl: "/assets/merch-notebook.jpg",
+    imageUrl: "/assets/alvaro-merch-notebook.jpg",
     inStock: true,
     badge: "Set Exclusivo",
     createdAtMs: Date.now() - 86400000
