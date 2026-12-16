@@ -1618,6 +1618,7 @@ textarea.input-line {
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 20px;
+    text-align: center;
   }
 
   .hero-eyebrow {
@@ -1631,12 +1632,13 @@ textarea.input-line {
   }
 
   .hero-logo-img {
-    width: clamp(240px, 78vw, 350px);
+    width: clamp(230px, 74vw, 320px);
+    margin: 0 auto;
   }
 
   .hero-subtitle {
     font-size: 0.94rem;
-    margin-bottom: 24px;
+    margin: 0 auto 24px;
   }
 
   .hero-cta {
@@ -1652,10 +1654,12 @@ textarea.input-line {
   .hero-bottom-bar {
     margin-top: 28px;
     padding-top: 18px;
+    justify-content: center;
   }
 
   .social-icons {
     gap: 14px 18px;
+    justify-content: center;
   }
 
   .scroll-cue {
