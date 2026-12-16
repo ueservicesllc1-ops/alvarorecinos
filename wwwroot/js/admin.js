@@ -510,7 +510,7 @@ $("productForm").addEventListener("submit", async (e) => {
     sizes: sizes.length ? sizes : ["Única"],
     badge: $("pBadge").value.trim(),
     description: $("pDesc").value.trim(),
-    imageUrl: $("pImageUrl").value || "/assets/alvaro-merch-hoodie.jpg",
+    imageUrl: $("pImageUrl").value || "/assets/alvaro-merch-hoodie-jesus-gracias.jpg",
     inStock: true
   });
   e.target.reset();

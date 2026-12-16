@@ -43,6 +43,12 @@ function applyLanguage(lang) {
     el.placeholder = t(el.dataset.i18nPh);
   });
 
+  const bioMore = $("bioMoreContent");
+  const bioBtnSpan = $("bioToggleBtn")?.querySelector("span");
+  if (bioMore && bioBtnSpan) {
+    bioBtnSpan.textContent = bioMore.classList.contains("expanded") ? t("bio_read_less") : t("bio_read_more");
+  }
+
   renderSettings();
   renderStore();
   renderGallery();
@@ -132,12 +138,7 @@ function renderSettings() {
   const isDefaultTagline = !s.heroTagline || s.heroTagline === DEFAULT_SETTINGS.heroTagline;
   const isDefaultSub = !s.heroSubtitle || s.heroSubtitle === DEFAULT_SETTINGS.heroSubtitle;
   $("heroTagline").textContent = isDefaultTagline ? t("hero_tagline_default") : s.heroTagline;
-  const heroParts = String(s.heroTitle || s.artistName || "Álvaro Recinos").trim().split(/\s+/);
-  const heroFirst = escapeHtml(heroParts[0] || "Álvaro");
-  const heroRest = escapeHtml(heroParts.slice(1).join(" "));
-  $("heroTitle").innerHTML = heroRest
-    ? `<span class="brand-first">${heroFirst}</span> <span class="brand-last">${heroRest}</span>`
-    : `<span class="brand-first">${heroFirst}</span>`;
+  if ($("heroLogoImg")) $("heroLogoImg").alt = s.heroTitle || s.artistName || "Álvaro Recinos";
   $("heroSubtitle").textContent = isDefaultSub ? t("hero_subtitle_default") : s.heroSubtitle;
   $("heroImg").src = s.heroImageUrl || "/assets/hero-artist.jpg";
 
@@ -480,34 +481,68 @@ async function handleMessageSubmit(e) {
 async function handleCheckoutSubmit(e) {
   e.preventDefault();
   if (!state.cart.length) return;
-  try {
-    const total = state.cart.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
-    const orderCode = "ORD-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-    await createItem("orders", {
-      orderCode,
-      customerName: $("ordName").value.trim(),
-      customerPhone: $("ordPhone").value.trim(),
-      customerEmail: $("ordEmail").value.trim(),
-      shippingAddress: $("ordAddress").value.trim(),
-      items: state.cart.map(i => ({
-        productId: i.productId,
-        name: i.name,
-        size: i.size,
-        quantity: i.quantity,
-        unitPrice: i.unitPrice
-      })),
-      total,
-      status: "Nuevo"
-    });
-    state.cart = [];
-    saveCart();
-    e.target.reset();
-    $("cartBackdrop").classList.remove("open");
-    showToast(`${orderCode} — ${t("toast_order_ok")}`);
-  } catch (err) {
-    console.error(err);
-    showToast(t("toast_order_err"));
-  }
+
+  const customerName = $("ordName").value.trim();
+  const customerPhone = $("ordPhone").value.trim();
+  const customerEmail = $("ordEmail").value.trim();
+  const shippingAddress = $("ordAddress").value.trim();
+  const total = state.cart.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
+  const orderCode = "ORD-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const itemsCopy = state.cart.map(i => ({
+    productId: i.productId,
+    name: i.name,
+    size: i.size,
+    quantity: i.quantity,
+    unitPrice: i.unitPrice
+  }));
+
+  const rawWa = String(state.settings?.whatsappNumber || "19083811347").replace(/\D/g, "") || "19083811347";
+  const linesText = itemsCopy
+    .map(i => `• ${i.quantity}x ${i.name} (${i.size}) — ${formatMoney(i.unitPrice * i.quantity)}`)
+    .join("\n");
+
+  const waMessage = state.lang === "en"
+    ? `Hello Álvaro! I would like to place a merch order from alvarorecinos.com:\n\n` +
+      `*Order:* ${orderCode}\n` +
+      `*Name:* ${customerName}\n` +
+      `*Phone:* ${customerPhone}\n` +
+      (customerEmail ? `*Email:* ${customerEmail}\n` : "") +
+      `*Shipping Address:* ${shippingAddress}\n\n` +
+      `*Items:*\n${linesText}\n\n` +
+      `*Total to pay:* ${formatMoney(total)} USD\n\n` +
+      `Please send me the Zelle details to complete payment and coordinate shipping. Thank you!`
+    : `¡Hola Álvaro! Quiero hacer un pedido de merch desde alvarorecinos.com:\n\n` +
+      `*Pedido:* ${orderCode}\n` +
+      `*Nombre:* ${customerName}\n` +
+      `*Teléfono:* ${customerPhone}\n` +
+      (customerEmail ? `*Correo:* ${customerEmail}\n` : "") +
+      `*Dirección de envío:* ${shippingAddress}\n\n` +
+      `*Productos:*\n${linesText}\n\n` +
+      `*Total a pagar:* ${formatMoney(total)} USD\n\n` +
+      `Por favor envíame los datos de Zelle para realizar el pago y coordinar el envío. ¡Muchas gracias!`;
+
+  const waUrl = `https://wa.me/${rawWa}?text=${encodeURIComponent(waMessage)}`;
+
+  // Open WhatsApp immediately in user gesture to avoid mobile popup blockers
+  window.open(waUrl, "_blank", "noopener");
+
+  // Save order in Firestore in parallel for /admin records
+  createItem("orders", {
+    orderCode,
+    customerName,
+    customerPhone,
+    customerEmail,
+    shippingAddress,
+    items: itemsCopy,
+    total,
+    status: "Nuevo"
+  }).catch((err) => console.warn("No se pudo guardar copia del pedido en Firestore:", err));
+
+  state.cart = [];
+  saveCart();
+  e.target.reset();
+  $("cartBackdrop").classList.remove("open");
+  showToast(`${orderCode} — ${t("toast_order_ok")}`);
 }
 
 async function init() {
@@ -541,6 +576,15 @@ async function init() {
 
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
+  $("bioToggleBtn")?.addEventListener("click", () => {
+    const more = $("bioMoreContent");
+    const btn = $("bioToggleBtn");
+    const span = btn.querySelector("span");
+    const isExpanded = more.classList.toggle("expanded");
+    btn.setAttribute("aria-expanded", String(isExpanded));
+    if (span) span.textContent = isExpanded ? t("bio_read_less") : t("bio_read_more");
   });
 
   renderCart();

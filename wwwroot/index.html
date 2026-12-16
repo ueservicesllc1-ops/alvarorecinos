@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Álvaro Recinos — Sitio Oficial</title>
   <meta name="description" content="Sitio oficial de Álvaro Recinos. Música cristiana, videos oficiales, Spotify, tienda oficial de merchandising, galería e invitaciones para iglesias." />
+  <link rel="canonical" href="https://alvarorecinos.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alvarorecinos.com/" />
+  <meta property="og:title" content="Álvaro Recinos — Sitio Oficial" />
+  <meta property="og:description" content="Música cristiana, adoración, videos oficiales, tienda de merchandising e invitaciones para iglesias." />
+  <meta property="og:image" content="https://alvarorecinos.com/assets/hero-artist.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Álvaro Recinos — Sitio Oficial" />
+  <meta name="twitter:description" content="Música cristiana, adoración, videos oficiales, tienda de merchandising e invitaciones para iglesias." />
+  <meta name="twitter:image" content="https://alvarorecinos.com/assets/hero-artist.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -60,7 +70,9 @@
       <div class="hero-inner">
         <div>
           <span class="hero-eyebrow" id="heroTagline">Adoración · Música · Ministerio</span>
-          <h1 class="hero-title" id="heroTitle"><span class="brand-first">Álvaro</span> <span class="brand-last">Recinos</span></h1>
+          <h1 class="hero-logo-wrap">
+            <img class="hero-logo-img" id="heroLogoImg" src="/assets/logo-ar-final.png" alt="Álvaro Recinos" />
+          </h1>
           <p class="hero-subtitle" id="heroSubtitle">
             Llevando un mensaje de fe, esperanza y adoración a cada iglesia y nación a través de la música.
           </p>
@@ -100,19 +112,35 @@
 
         <div>
           <p class="bio-quote" data-i18n="bio_quote">
-            “Mi mayor deseo es que cada canción acerque corazones a Jesús y recuerde que en Su amor somos libres.”
+            “No menosprecies el lugar donde estás comenzando. Sé fiel, pon a Dios primero, y verás hasta dónde Su gracia te puede llevar.”
           </p>
           <p class="bio-text" data-i18n="bio_p1">
-            Soy Álvaro Recinos, músico y cantante cristiano nacido en Guatemala. Actualmente vivo en New Jersey junto a mi amada esposa e hija, quienes son mi mayor bendición y el corazón de mi hogar.
+            Crecí en Sansare, Guatemala, en una familia muy humilde de diez hermanos, siendo yo el cuarto. Un milagro marcó para siempre nuestra casa cuando un arma que apuntaba a la cabeza de mi padre no disparó; ese día él entregó su vida a Cristo y allí comenzó también mi propia historia de fe y mi amor por la música.
           </p>
           <p class="bio-text" data-i18n="bio_p2">
-            Desde hace varios años sirvo a Cristo con el talento musical que Él me ha confiado, liderando tiempos de adoración, componiendo canciones nacidas de la gratitud y llevando un mensaje de fe, restauración y esperanza a iglesias, familias y nuevas generaciones.
+            Desde niño comencé a servir en ministerios de alabanza. En mi juventud recibí una palabra que guardé en mi corazón: “Dios te va a poner delante de grandes multitudes”. Hoy vivo en New Jersey junto a mi amada esposa e hija, sirviendo a Cristo con el talento que Él me ha dado.
           </p>
+
+          <div class="bio-more-content" id="bioMoreContent">
+            <p class="bio-text" data-i18n="bio_p3">
+              El camino no fue fácil. Dios guardó mi vida en momentos de peligro —como aquella noche en Cozumel mientras trabajaba en un crucero— y me llevó a vivir oportunidades impensables, incluyendo cantar delante de miles de personas en el coro del ministerio de Benny Hinn, donde volví a recordar aquella promesa.
+            </p>
+            <p class="bio-text" data-i18n="bio_p4">
+              Al llegar a Estados Unidos atravesé años muy duros. Mi esposa y yo comenzamos sin nada, enfrentando pérdidas, escasez y pruebas en las que apenas había para gasolina. Sin embargo, nunca soltamos la mano de Dios. Mientras trabajaba incansablemente en ventas, el Señor me estaba formando en silencio hasta abrirme puertas para levantar mi propia empresa.
+            </p>
+            <p class="bio-text" data-i18n="bio_p5">
+              Todo lo que soy y tengo es pura gracia de Dios. La música nunca se fue: el Señor me ha permitido ministrar en países como México, Chile, Ecuador, Perú, Colombia y Cuba, apoyar misiones y ayudar a niños necesitados. Si algo resume mi vida es un solo principio: ser fiel —a Dios, a la familia y en lo poco— porque cuando Él promete, Él cumple.
+            </p>
+          </div>
+
+          <button type="button" class="bio-toggle-btn" id="bioToggleBtn" aria-expanded="false">
+            <span data-i18n="bio_read_more">Ver más ↓</span>
+          </button>
 
           <div class="bio-facts">
             <div class="bio-fact">
               <span data-i18n="bio_fact1_lbl">Origen</span>
-              <strong data-i18n="bio_fact1_val">Guatemala</strong>
+              <strong data-i18n="bio_fact1_val">Sansare, Guatemala</strong>
             </div>
             <div class="bio-fact">
               <span data-i18n="bio_fact2_lbl">Residencia</span>
@@ -368,7 +396,10 @@
           <input class="input-line" id="ordPhone" required data-i18n-ph="cart_phone_ph" placeholder="Teléfono / WhatsApp *" />
           <input class="input-line" id="ordEmail" type="email" data-i18n-ph="cart_email_ph" placeholder="Correo electrónico" />
           <input class="input-line" id="ordAddress" required data-i18n-ph="cart_addr_ph" placeholder="Dirección de envío / Ciudad *" />
-          <button type="submit" class="btn btn-dark" style="width:100%;margin-top:8px;" data-i18n="cart_submit">Confirmar Pedido</button>
+          <p data-i18n="cart_wa_note" style="font-size:0.78rem;color:var(--ink-muted);line-height:1.45;">
+            Al confirmar se abrirá WhatsApp (+1 908-381-1347) con tu pedido y total a pagar. Álvaro te enviará los datos de Zelle y coordinará el envío.
+          </p>
+          <button type="submit" class="btn btn-dark" style="width:100%;margin-top:4px;" data-i18n="cart_submit">Enviar Pedido por WhatsApp</button>
         </form>
       </div>
     </aside>

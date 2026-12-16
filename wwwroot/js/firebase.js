@@ -46,7 +46,7 @@ export const DEFAULT_SETTINGS = {
   instagramUrl: "https://www.instagram.com/",
   facebookUrl: "https://www.facebook.com/",
   tikTokUrl: "https://www.tiktok.com/",
-  whatsappNumber: "50200000000",
+  whatsappNumber: "19083811347",
   bookingEmail: "invitaciones@alvarorecinos.com"
 };
 
@@ -68,62 +68,62 @@ export const DEFAULT_VIDEOS = [
 export const DEFAULT_PRODUCTS = [
   {
     id: "seed-prd-1",
-    name: "Hoodie Oficial 'Álvaro Recinos'",
+    name: "Hoodie 'Jesús Gracias' — Nuevo Single",
     price: 48,
     category: "Hoodies",
     sizes: ["S", "M", "L", "XL"],
-    description: "Sudadera negra heavyweight de algodón premium con emblema Álvaro Recinos y rama dorada en la manga.",
-    imageUrl: "/assets/alvaro-merch-hoodie.jpg",
+    description: "Sudadera color crema heavyweight de algodón premium, edición oficial del nuevo single 'Jesús Gracias'.",
+    imageUrl: "/assets/alvaro-merch-hoodie-jesus-gracias.jpg",
     inStock: true,
     badge: "Más Vendido",
     createdAtMs: Date.now() - 86400000 * 5
   },
   {
     id: "seed-prd-2",
-    name: "Camiseta Oficial Blanca",
+    name: "Camiseta 'Jesús Gracias' — Nuevo Single",
     price: 25,
     category: "Camisetas",
     sizes: ["S", "M", "L", "XL"],
-    description: "Camiseta blanca de algodón peinado de corte moderno con estampado oficial Álvaro Recinos.",
-    imageUrl: "/assets/alvaro-merch-tee.jpg",
+    description: "Camiseta color crema de algodón peinado, edición oficial del nuevo single 'Jesús Gracias'.",
+    imageUrl: "/assets/alvaro-merch-tee-jesus-gracias.jpg",
     inStock: true,
-    badge: "Nuevo",
+    badge: "Nuevo Single",
     createdAtMs: Date.now() - 86400000 * 4
   },
   {
     id: "seed-prd-3",
-    name: "Gorra Bordada Negra & Oro",
+    name: "Gorra 'Jesús Gracias' Oficial",
     price: 22,
     category: "Gorras",
     sizes: ["Única"],
-    description: "Gorra estructurada negra con bordado 3D plateado y dorado, detalle dorado en visera y rama lateral.",
-    imageUrl: "/assets/alvaro-merch-cap.jpg",
+    description: "Gorra negra estructurada con diseño frontal 'Jesús Gracias' y emblema lateral AR Álvaro Recinos.",
+    imageUrl: "/assets/alvaro-merch-cap-jesus-gracias.jpg",
     inStock: true,
     badge: "Edición Limitada",
     createdAtMs: Date.now() - 86400000 * 3
   },
   {
     id: "seed-prd-4",
-    name: "Taza Cerámica Negra Oficial",
+    name: "Taza 'Jesús Gracias' Oficial",
     price: 16,
     category: "Accesorios",
     sizes: ["Única"],
-    description: "Taza negra brillante de cerámica premium con acabado metálico plata y dorado.",
-    imageUrl: "/assets/alvaro-merch-mug.jpg",
+    description: "Taza de cerámica blanca con interior y asa negra, edición especial del sencillo 'Jesús Gracias' — Álvaro Recinos.",
+    imageUrl: "/assets/alvaro-merch-mug-jesus-gracias.jpg",
     inStock: true,
-    badge: "",
+    badge: "Edición Especial",
     createdAtMs: Date.now() - 86400000 * 2
   },
   {
     id: "seed-prd-5",
-    name: "Libreta Devocional + Bolígrafo",
+    name: "Agenda 'Jesús Gracias' Oficial",
     price: 20,
     category: "Accesorios",
     sizes: ["Única"],
-    description: "Cuaderno pasta dura textura cuero negro con cierre elástico, grabado en relieve y bolígrafo metálico.",
-    imageUrl: "/assets/alvaro-merch-notebook.jpg",
+    description: "Agenda devocional de pasta dura negra con espiral metálico y cierre elástico, edición oficial 'Jesús Gracias'.",
+    imageUrl: "/assets/alvaro-merch-agenda-jesus-gracias.jpg",
     inStock: true,
-    badge: "Set Exclusivo",
+    badge: "Edición Especial",
     createdAtMs: Date.now() - 86400000
   }
 ];
